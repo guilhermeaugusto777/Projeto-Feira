@@ -21,7 +21,7 @@ Catálogo digital e carrinho de compras da **Banana Guedes**, com escolha de var
   - Agrupamento por variedade + tamanho/porção + maturação.
   - Controle de quantidade (`+` / `−`), remoção de itens e limpeza do carrinho.
   - Cálculo automático e exato em centavos de cada subtotal e do total geral.
-- **Integração direta com WhatsApp (`+55 11 98917-1953`):**
+- **Integração direta com WhatsApp:**
   - Sem chatbot, sem IA e sem envio automático: gera o link `https://wa.me/5511989171953?text=...` com o pedido completo e o endereço do cliente para conferência e envio manual.
 
 ## Estrutura do projeto
