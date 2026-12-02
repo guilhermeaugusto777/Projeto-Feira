@@ -3,94 +3,296 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bananas da Feira | Seleção Especial</title>
+  <title>Banana Guedes | Bananas Selecionadas por Dúzia</title>
+  <meta name="description" content="Banana Guedes: escolha Banana Nanica, Prata, Maçã, da Terra ou Ouro, no ponto de maturação ideal, informe seu CEP e número e finalize direto pelo WhatsApp." />
+  <meta name="theme-color" content="#1e4c32" />
+  <meta property="og:title" content="Banana Guedes | Bananas Selecionadas" />
+  <meta property="og:description" content="Escolha a variedade e o ponto de maturação na Banana Guedes, informe seu CEP e envie seu pedido direto no WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root { --ink:#20351e; --green:#27613d; --cream:#fffaf0; --yellow:#f8c845; --orange:#ec8d30; --line:#e9e1cf; }
-    * { box-sizing:border-box; }
-    body { margin:0; color:var(--ink); background:var(--cream); font-family:'DM Sans',sans-serif; }
-    button { font:inherit; cursor:pointer; }
-    .topbar { background:#1e4c32; color:white; text-align:center; padding:9px 18px; font-size:13px; font-weight:600; }
-    nav { height:78px; max-width:1180px; margin:auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:700; font-size:20px; text-decoration:none; }
-    .brand-mark { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--yellow); font-size:21px; }
-    .nav-actions { display:flex; gap:12px; align-items:center; }
-    .whatsapp { border:0; background:#e2f4e7; color:#176b3a; padding:11px 15px; border-radius:10px; text-decoration:none; font-size:14px; font-weight:700; }
-    .cart-button { position:relative; border:1px solid var(--line); color:var(--ink); background:#fff; padding:10px 15px; border-radius:10px; font-weight:700; }
-    .badge { display:none; position:absolute; right:-7px; top:-8px; min-width:20px; height:20px; padding:1px 5px; border-radius:20px; background:var(--orange); color:white; font-size:12px; }
-    .hero { min-height:465px; overflow:hidden; position:relative; background:#dff0d7; }
-    .hero::after { content:'🍌'; position:absolute; right:3%; top:-43px; font-size:370px; transform:rotate(13deg); opacity:.18; }
-    .hero-content { max-width:1180px; margin:auto; position:relative; z-index:1; padding:78px 24px 82px; }
-    .eyebrow { display:inline-flex; gap:8px; align-items:center; border-radius:30px; background:#fff8c8; padding:8px 13px; font-size:13px; font-weight:700; color:#6d5210; }
-    h1 { max-width:650px; margin:18px 0 16px; font:800 clamp(42px,6vw,76px)/.98 'Playfair Display',serif; letter-spacing:-2.5px; }
-    .hero p { max-width:460px; line-height:1.6; margin:0 0 27px; font-size:17px; color:#405a41; }
-    .cta { display:inline-block; border:0; border-radius:10px; padding:14px 20px; background:var(--green); color:white; font-weight:700; text-decoration:none; }
-    main { max-width:1180px; margin:auto; padding:70px 24px 90px; }
-    .section-heading { display:flex; align-items:end; justify-content:space-between; gap:15px; margin-bottom:25px; }
-    h2 { margin:0; font:800 38px/1 'Playfair Display',serif; letter-spacing:-1px; }
-    .section-heading p { margin:0; color:#66806b; }
-    .products { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
-    .card { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#fff; transition:transform .2s,box-shadow .2s; }
-    .card:hover { transform:translateY(-4px); box-shadow:0 10px 24px #40572818; }
-    .product-image { height:185px; display:grid; place-items:center; font-size:105px; background:#f9edb5; }
-    .card:nth-child(2) .product-image { background:#ece4c7; filter:hue-rotate(-10deg); }
-    .card:nth-child(3) .product-image { background:#e3efd1; filter:hue-rotate(12deg); }
-    .card:nth-child(4) .product-image { background:#fbe2b4; filter:hue-rotate(-22deg); }
-    .product-info { padding:17px; }
-    .product-title { display:flex; justify-content:space-between; gap:8px; align-items:start; }
-    h3 { margin:0; font-size:18px; }
-    .price { white-space:nowrap; color:var(--green); font-weight:700; }
-    .unit { margin:5px 0 16px; font-size:13px; color:#718174; }
-    .add { width:100%; border:1px solid #bcd6bd; border-radius:8px; padding:10px; background:#f3faf2; color:#27613d; font-weight:700; }
-    .add:hover { background:#dff0d7; }
-    .notice { display:flex; align-items:center; gap:17px; margin-top:55px; padding:23px 26px; border-radius:15px; background:#f8c845; }
-    .notice-icon { font-size:35px; } .notice strong { display:block; font-size:17px; } .notice span { font-size:14px; color:#594b18; }
-    footer { padding:28px 24px; background:#1e4c32; color:#dcebdc; text-align:center; font-size:14px; }
-    .drawer { position:fixed; z-index:10; inset:0 0 0 auto; width:min(405px,100%); background:#fffdf7; box-shadow:-8px 0 30px #0002; transform:translateX(105%); transition:transform .25s ease; padding:25px; display:flex; flex-direction:column; }
-    .drawer.open { transform:translateX(0); } .drawer-head { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:18px; }
-    .drawer h2 { font-size:28px; } .close { border:0; background:transparent; font-size:26px; color:var(--ink); }.cart-items { flex:1; padding:12px 0; overflow:auto; }.empty { color:#718174; text-align:center; padding:50px 0; }
-    .cart-item { display:flex; align-items:center; justify-content:space-between; padding:13px 0; border-bottom:1px solid var(--line); }.cart-item small { color:#718174; }.remove { border:0; background:transparent; color:#c05637; font-size:13px; }.cart-total { border-top:1px solid var(--line); padding-top:18px; display:flex; justify-content:space-between; font-size:18px; font-weight:700; }.checkout { margin-top:17px; border:0; border-radius:9px; padding:14px; background:#27613d; color:white; font-weight:700; }
-    @media (max-width:800px) { .products{grid-template-columns:repeat(2,1fr)} .hero-content{padding-top:60px} .hero::after{right:-25%;font-size:280px} }
-    @media (max-width:520px) { nav{padding:0 15px;height:68px}.brand{font-size:16px}.brand-mark{width:31px;height:31px}.whatsapp{font-size:0;padding:11px}.whatsapp::after{content:'◉';font-size:16px}.cart-button{padding:9px 11px;font-size:0}.cart-button::before{content:'🛒';font-size:17px}.hero-content{padding:50px 20px 65px}h1{font-size:48px}.products{gap:12px}.product-image{height:130px;font-size:74px}.product-info{padding:13px}h3{font-size:16px}.section-heading{align-items:start;flex-direction:column}.section-heading p{font-size:14px}.notice{padding:18px}.hero::after{opacity:.11}main{padding:53px 18px 65px} }
-  </style>
+  <link rel="preconnect" href="https://viacep.com.br" crossorigin />
+  <link rel="preconnect" href="https://brasilapi.com.br" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/catalog.js" defer></script>
+  <script src="js/cep.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-  <div class="topbar">🍌 Entrega rápida para a sua região • Produtos selecionados da feira</div>
-  <nav>
-    <a class="brand" href="#inicio"><span class="brand-mark">🍌</span>Bananas da Feira</a>
-    <div class="nav-actions">
-      <!-- Troque o número abaixo pelo WhatsApp Business da sua empresa, incluindo DDI e DDD -->
-      <a class="whatsapp" href="https://wa.me/5511976461421?text=Ol%C3%A1%2C%20vim%20pelo%20site%20das%20Bananas%20da%20Feira!" target="_blank" rel="noopener">WhatsApp Business ↗</a>
-      <button class="cart-button" onclick="toggleCart()">Carrinho <span class="badge" id="count">0</span></button>
+  <header class="site-header">
+    <div class="topbar">🍌 Banana Guedes • Venda por dúzia • Pedido direto no WhatsApp do feirante</div>
+    <nav class="navbar" aria-label="Navegação principal">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">🍌</span>
+        <span>Banana Guedes</span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" class="nav-cep-btn" id="nav-cep-btn" title="Informar ou alterar seu CEP e número">
+          <span aria-hidden="true">📍</span>
+          <span id="nav-cep-label">Informar CEP</span>
+        </button>
+        <button type="button" class="whatsapp-btn" id="whatsapp-contact">
+          WhatsApp
+        </button>
+        <button type="button" class="cart-button" id="cart-toggle" aria-controls="drawer" aria-expanded="false">
+          Carrinho <span class="badge" id="count">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="eyebrow">✦ Direto da feira • Sem precisar de cadastro</span>
+      <h1>Bananas selecionadas do jeitinho que você gosta.</h1>
+      <p class="hero-lead">
+        Na <strong>Banana Guedes</strong> você escolhe a variedade, o tamanho e o ponto de maturação por dúzia, e envia seu pedido direto para o nosso WhatsApp.
+      </p>
+      <div class="hero-actions">
+        <a class="cta-primary" href="#produtos">Escolher bananas →</a>
+        <a class="cta-secondary" href="#cep-section">Informar meu CEP</a>
+      </div>
+      <div class="steps-strip" aria-label="Como funciona o pedido">
+        <span class="step-pill"><span class="step-num">1</span> Informe seu CEP e número</span>
+        <span class="step-pill"><span class="step-num">2</span> Escolha variedade, tamanho e maturação</span>
+        <span class="step-pill"><span class="step-num">3</span> Envie o pedido pronto no WhatsApp</span>
+      </div>
     </div>
-  </nav>
-  <section class="hero" id="inicio"><div class="hero-content">
-    <span class="eyebrow">✦ Direto da feira para você</span>
-    <h1>Banana boa é banana fresca.</h1>
-    <p>Escolha já, adicione ao carrinho e receba em casa com o sabor e o cuidado da feira.</p>
-    <a class="cta" href="#produtos">Ver bananas →</a>
-  </div></section>
+  </section>
+
+  <section class="cep-section" id="cep-section" aria-labelledby="cep-heading">
+    <div class="cep-card">
+      <div class="cep-card-header">
+        <div>
+          <span class="cep-badge">Passo obrigatório antes do WhatsApp</span>
+          <h2 id="cep-heading">Informe o CEP e o número da sua casa</h2>
+          <p class="cep-card-subtitle">
+            Não precisa criar conta nem fazer login. Pedimos apenas o CEP e o número do imóvel para preencher sua região automaticamente e enviar o endereço certinho junto com o pedido.
+          </p>
+        </div>
+      </div>
+
+      <form class="cep-form" id="cep-form" novalidate>
+        <div class="cep-form-row">
+          <input
+            type="text"
+            class="cep-input"
+            id="cep-input"
+            name="cep"
+            inputmode="numeric"
+            maxlength="9"
+            autocomplete="postal-code"
+            placeholder="00000-000"
+            aria-label="Digite seu CEP"
+          />
+          <button type="submit" class="cep-submit-btn" id="cep-submit-btn">Buscar CEP</button>
+        </div>
+        <p class="cep-help">Ao digitar os 8 números do CEP, buscamos rua, bairro, cidade e estado automaticamente.</p>
+        <p class="cep-feedback" id="cep-feedback" role="alert" hidden></p>
+      </form>
+
+      <!-- Fallback manual exibido somente se os serviços externos de CEP falharem -->
+      <form class="cep-manual-form" id="cep-manual-form" hidden novalidate>
+        <p class="cep-manual-title">Preencha seu endereço manualmente para continuar:</p>
+        <div class="edit-grid">
+          <div class="field-group">
+            <label for="manual-cep">CEP *</label>
+            <input type="text" id="manual-cep" inputmode="numeric" maxlength="9" placeholder="00000-000" required />
+          </div>
+          <div class="field-group">
+            <label for="manual-logradouro">Rua / Logradouro</label>
+            <input type="text" id="manual-logradouro" maxlength="140" placeholder="Ex.: Rua das Flores" />
+          </div>
+          <div class="field-group">
+            <label for="manual-numero">Número da casa *</label>
+            <input type="text" id="manual-numero" maxlength="20" placeholder="Ex.: 123 ou S/N" required />
+          </div>
+          <div class="field-group">
+            <label for="manual-complemento">Complemento</label>
+            <input type="text" id="manual-complemento" maxlength="80" placeholder="Ex.: Apto 12, Casa 2" />
+          </div>
+          <div class="field-group">
+            <label for="manual-bairro">Bairro</label>
+            <input type="text" id="manual-bairro" maxlength="100" />
+          </div>
+          <div class="field-group">
+            <label for="manual-localidade">Cidade *</label>
+            <input type="text" id="manual-localidade" maxlength="100" required />
+          </div>
+          <div class="field-group">
+            <label for="manual-uf">Estado (UF) *</label>
+            <input type="text" id="manual-uf" maxlength="2" placeholder="SP" required />
+          </div>
+        </div>
+        <p class="cep-feedback" id="cep-manual-feedback" role="alert" hidden></p>
+        <div class="cep-edit-actions">
+          <button type="submit" class="btn-secondary">Confirmar endereço</button>
+          <button type="button" class="btn-outline" id="cep-manual-cancel-btn">Tentar buscar CEP novamente</button>
+        </div>
+      </form>
+
+      <div class="cep-result-card" id="cep-result-card" hidden>
+        <div class="cep-result-main">
+          <div>
+            <span class="cep-result-cep" id="cep-summary-cep"></span>
+            <p class="cep-result-address" id="cep-summary-address"></p>
+          </div>
+          <div class="cep-result-actions">
+            <button type="button" class="btn-outline" id="cep-edit-toggle-btn">Corrigir rua ou bairro</button>
+            <button type="button" class="btn-outline" id="cep-change-btn">Trocar CEP</button>
+          </div>
+        </div>
+
+        <div class="cep-number-box" id="cep-number-box">
+          <div class="cep-number-grid">
+            <div class="field-group">
+              <label for="cep-numero-input">Número da casa / imóvel <span class="required-tag">* obrigatório</span></label>
+              <input
+                type="text"
+                id="cep-numero-input"
+                name="numero"
+                maxlength="20"
+                autocomplete="address-line2"
+                placeholder="Ex.: 123 ou S/N"
+              />
+            </div>
+            <div class="field-group">
+              <label for="cep-complemento-input">Complemento (opcional)</label>
+              <input
+                type="text"
+                id="cep-complemento-input"
+                name="complemento"
+                maxlength="80"
+                placeholder="Ex.: Casa 2, Apto 14, Fundos"
+              />
+            </div>
+          </div>
+          <p class="cep-number-status" id="cep-numero-status"></p>
+        </div>
+
+        <form class="cep-edit-form" id="cep-edit-form" hidden>
+          <div class="edit-grid">
+            <div class="field-group">
+              <label for="edit-logradouro">Rua / Logradouro</label>
+              <input type="text" id="edit-logradouro" name="logradouro" maxlength="140" placeholder="Ex.: Rua das Flores" />
+            </div>
+            <div class="field-group">
+              <label for="edit-bairro">Bairro</label>
+              <input type="text" id="edit-bairro" name="bairro" maxlength="100" />
+            </div>
+            <div class="field-group">
+              <label for="edit-localidade">Cidade</label>
+              <input type="text" id="edit-localidade" name="localidade" maxlength="100" />
+            </div>
+            <div class="field-group">
+              <label for="edit-uf">Estado</label>
+              <input type="text" id="edit-uf" name="uf" maxlength="2" />
+            </div>
+          </div>
+          <div class="cep-edit-actions">
+            <button type="submit" class="btn-secondary" id="cep-edit-save-btn">Salvar endereço</button>
+            <button type="button" class="btn-outline" id="cep-edit-cancel-btn">Fechar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <main>
-    <div class="section-heading" id="produtos"><h2>Escolha sua banana</h2><p>Fresquinhas, selecionadas uma por uma.</p></div>
-    <section class="products">
-      <article class="card"><div class="product-image">🍌</div><div class="product-info"><div class="product-title"><h3>Banana Prata</h3><span class="price">R$ 8,90</span></div><p class="unit">por kg</p><button class="add" onclick="addItem('Banana Prata',8.90)">+ Adicionar ao carrinho</button></div></article>
-      <article class="card"><div class="product-image">🍌</div><div class="product-info"><div class="product-title"><h3>Banana Nanica</h3><span class="price">R$ 6,90</span></div><p class="unit">por kg</p><button class="add" onclick="addItem('Banana Nanica',6.90)">+ Adicionar ao carrinho</button></div></article>
-      <article class="card"><div class="product-image">🍌</div><div class="product-info"><div class="product-title"><h3>Banana Maçã</h3><span class="price">R$ 12,90</span></div><p class="unit">por kg</p><button class="add" onclick="addItem('Banana Maçã',12.90)">+ Adicionar ao carrinho</button></div></article>
-      <article class="card"><div class="product-image">🍌</div><div class="product-info"><div class="product-title"><h3>Banana da Terra</h3><span class="price">R$ 9,90</span></div><p class="unit">por kg</p><button class="add" onclick="addItem('Banana da Terra',9.90)">+ Adicionar ao carrinho</button></div></article>
+    <section id="produtos" aria-labelledby="produtos-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="produtos-heading">Escolha sua banana</h2>
+          <p>Selecione a variedade, o tamanho e o ponto de maturação desejados.</p>
+        </div>
+        <span class="dozen-pill">Preços por dúzia • Banana da Terra por 3 unidades</span>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+      <noscript>
+        <p class="noscript-msg">Ative o JavaScript no seu navegador para montar seu carrinho da Banana Guedes e enviar o pedido pelo WhatsApp.</p>
+      </noscript>
     </section>
-    <div class="notice"><div class="notice-icon">🛵</div><div><strong>Comprou, chegou.</strong><span>Faça seu pedido pelo carrinho ou fale com a gente no WhatsApp.</span></div></div>
+
+    <section class="ripeness-guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Entenda os pontos de maturação</h2>
+      <p>Assim você escolhe as bananas perfeitas para o ritmo de consumo da sua casa.</p>
+      <div class="ripeness-guide-grid">
+        <div class="guide-item">
+          <div class="guide-head">
+            <span class="ripeness-dot ripeness-dot--firme" aria-hidden="true"></span>
+            <strong>Firme</strong>
+          </div>
+          <p>Banana madura, mas ainda firme. Ideal para quem deseja que as bananas durem durante a semana.</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-head">
+            <span class="ripeness-dot ripeness-dot--esverdeada" aria-hidden="true"></span>
+            <strong>Esverdeada</strong>
+          </div>
+          <p>Banana ainda verde, começando a amarelar. Ideal para quem prefere consumir as bananas gradualmente.</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-head">
+            <span class="ripeness-dot ripeness-dot--verde" aria-hidden="true"></span>
+            <strong>Verde</strong>
+          </div>
+          <p>Banana verde. Indicada para quem pretende começar a consumir após aproximadamente quatro dias.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice">
+      <div class="notice-icon" aria-hidden="true">💬</div>
+      <div>
+        <strong>Atendimento direto com o feirante no WhatsApp (+55 11 98917-1953)</strong>
+        <span>Sem robôs e sem necessidade de login: o site monta seu pedido certinho e você só confere e envia no WhatsApp.</span>
+      </div>
+    </div>
   </main>
-  <footer>© 2026 Bananas da Feira · Feito com carinho para a sua mesa.</footer>
-  <aside class="drawer" id="drawer"><div class="drawer-head"><h2>Seu carrinho</h2><button class="close" onclick="toggleCart()">×</button></div><div class="cart-items" id="items"><p class="empty">Seu carrinho está vazio.<br/>Escolha uma banana para começar!</p></div><div class="cart-total"><span>Total</span><span id="total">R$ 0,00</span></div><button class="checkout" onclick="checkout()">Finalizar pedido pelo WhatsApp</button></aside>
-  <script>
-    let cart=[]; const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-    function addItem(name,price){const found=cart.find(i=>i.name===name);found?found.qty++:cart.push({name,price,qty:1});render();}
-    function removeItem(name){cart=cart.filter(i=>i.name!==name);render();}
-    function render(){const qty=cart.reduce((a,i)=>a+i.qty,0), total=cart.reduce((a,i)=>a+i.price*i.qty,0); const count=document.getElementById('count');count.textContent=qty;count.style.display=qty?'block':'none'; document.getElementById('total').textContent=money(total);document.getElementById('items').innerHTML=cart.length?cart.map(i=>`<div class="cart-item"><div><strong>${i.name}</strong><br><small>${i.qty} kg × ${money(i.price)}</small></div><button class="remove" onclick="removeItem('${i.name}')">Remover</button></div>`).join(''):'<p class="empty">Seu carrinho está vazio.<br/>Escolha uma banana para começar!</p>';}
-    function toggleCart(){document.getElementById('drawer').classList.toggle('open');}
-    function checkout(){if(!cart.length)return;const lines=cart.map(i=>`• ${i.name}: ${i.qty} kg — ${money(i.price*i.qty)}`).join('%0A');const total=cart.reduce((a,i)=>a+i.price*i.qty,0);window.open(`https://wa.me/5511999999999?text=Olá! Quero fazer este pedido:%0A${lines}%0A%0ATotal: ${money(total)}`,'_blank');}
-  </script>
+
+  <footer>
+    © 2026 Banana Guedes · Bananas selecionadas por dúzia direto da feira para a sua mesa.
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside
+    class="drawer"
+    id="drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    aria-hidden="true"
+  >
+    <div class="drawer-head">
+      <h2 id="drawer-title">Seu carrinho</h2>
+      <button type="button" class="close-btn" id="drawer-close" aria-label="Fechar carrinho">×</button>
+    </div>
+
+    <div class="drawer-toolbar">
+      <button type="button" class="link-btn" id="clear-cart-btn" hidden>Limpar carrinho</button>
+    </div>
+
+    <div class="cart-items" id="items"></div>
+
+    <div id="drawer-cep-status"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total dos produtos</span>
+        <span id="total">R$ 0,00</span>
+      </div>
+      <p class="checkout-hint" id="checkout-hint"></p>
+      <button type="button" class="checkout-btn" id="checkout-btn" disabled>
+        Finalizar pedido pelo WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
