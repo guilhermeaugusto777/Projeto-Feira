@@ -1,6 +1,6 @@
 # Banana Guedes
 
-Catálogo digital e carrinho de compras da **Banana Guedes**, com escolha de variedade, tamanho/porção, ponto de maturação, validação obrigatória de CEP (via **ViaCEP** + **BrasilAPI** com cache) e número da casa, além de envio direto do pedido pronto para o WhatsApp oficial do feirante (`+55 11 98917-1953`).
+Catálogo digital e carrinho de compras da **Banana Guedes**, com escolha de variedade, tamanho/porção, ponto de maturação, validação obrigatória de CEP (via **ViaCEP** + **BrasilAPI** com cache) e número da casa, além de envio direto do pedido pronto para o WhatsApp oficial do feirante .
 
 ## Funcionalidades implementadas
 
